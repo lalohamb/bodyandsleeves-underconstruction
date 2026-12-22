@@ -15,8 +15,11 @@ export async function POST(req: NextRequest) {
   }
 
   const body: Record<string, unknown> = { email };
-  if (name) body.fields = { name: name };
-  if (groupId) body.groups = [Number(groupId)];
+  if (name) body.fields = { name };
+
+  // Only include groups if groupId is a valid non-empty number string
+  const parsedGroup = groupId ? parseInt(groupId, 10) : NaN;
+  if (!isNaN(parsedGroup)) body.groups = [parsedGroup];
 
   const res = await fetch('https://connect.mailerlite.com/api/subscribers', {
     method: 'POST',
@@ -29,8 +32,8 @@ export async function POST(req: NextRequest) {
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    const msg = (err as { message?: string }).message || 'Failed to subscribe';
-    return NextResponse.json({ error: msg }, { status: res.status });
+    console.error('MailerLite error:', JSON.stringify(err));
+    return NextResponse.json({ error: JSON.stringify(err) }, { status: res.status });
   }
 
   return NextResponse.json({ success: true });
