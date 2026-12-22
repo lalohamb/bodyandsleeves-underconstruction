@@ -15,8 +15,8 @@ export async function POST(req: NextRequest) {
   }
 
   const body: Record<string, unknown> = { email };
-  if (name) body.fields = { name };
-  if (groupId) body.groups = [groupId];
+  if (name) body.fields = { name: name };
+  if (groupId) body.groups = [Number(groupId)];
 
   const res = await fetch('https://connect.mailerlite.com/api/subscribers', {
     method: 'POST',
