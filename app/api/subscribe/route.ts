@@ -17,9 +17,7 @@ export async function POST(req: NextRequest) {
   const body: Record<string, unknown> = { email };
   if (name) body.fields = { name };
 
-  // Only include groups if groupId is a valid non-empty number string
-  const parsedGroup = groupId ? parseInt(groupId, 10) : NaN;
-  if (!isNaN(parsedGroup)) body.groups = [parsedGroup];
+  // Groups disabled — assign via MailerLite automations instead
 
   const res = await fetch('https://connect.mailerlite.com/api/subscribers', {
     method: 'POST',
