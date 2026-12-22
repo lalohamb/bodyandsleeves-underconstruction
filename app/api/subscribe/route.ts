@@ -8,7 +8,6 @@ export async function POST(req: NextRequest) {
   }
 
   const apiKey = process.env.MAILERLITE_API_KEY;
-  const groupId = process.env.MAILERLITE_GROUP_ID;
 
   if (!apiKey) {
     return NextResponse.json({ error: 'Server misconfiguration' }, { status: 500 });
